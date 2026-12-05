@@ -98,7 +98,7 @@ layers:
   - )
   - ''''
   - '"'
-  - {t: ▽, type: trans}
+  - '`'
   - {t: ▽, type: trans}
   - F4
   - F5
@@ -110,7 +110,7 @@ layers:
   - '}'
   - ':'
   - ;
-  - {t: ▽, type: trans}
+  - _
   - {t: ▽, type: trans}
   - F1
   - F2
@@ -122,7 +122,7 @@ layers:
   - ']'
   - \
   - /
-  - {t: ▽, type: trans}
+  - '~'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -182,11 +182,11 @@ layers:
   - UP ARROW
   - Ctl+TAB
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - Gui+[
+  - Ctl+LEFT ARROW
+  - Alt+UP ARROW
+  - Ctl+RIGHT ARROW
+  - Gui+]
   - HOME
   - LEFT ARROW
   - DOWN ARROW
@@ -194,11 +194,11 @@ layers:
   - END
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - Gui+E
+  - Gui+Sft+V
+  - Alt+DOWN ARROW
+  - Gui+Sft+C
+  - Gui+Sft+P
   - LEFT SHIFT
   - Gui+Sft+LEFT ARROW
   - {t: ▽, type: trans}
@@ -206,11 +206,11 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - Gui+Sft+T
+  - '&dup_line_apple'
+  - '&del_line_apple'
+  - Gui+Sft+A
+  - Ctl+UP ARROW
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -226,11 +226,11 @@ layers:
   - UP ARROW
   - Ctl+TAB
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - Alt+LEFT ARROW
+  - Gui+Ctl+LEFT ARROW
+  - Alt+UP ARROW
+  - Gui+Ctl+RIGHT ARROW
+  - Alt+RIGHT ARROW
   - HOME
   - LEFT ARROW
   - DOWN ARROW
@@ -238,11 +238,11 @@ layers:
   - END
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - Ctl+E
+  - Ctl+Sft+V
+  - Alt+DOWN ARROW
+  - Ctl+Sft+C
+  - Ctl+Sft+P
   - LEFT SHIFT
   - Sft+HOME
   - {t: ▽, type: trans}
@@ -250,11 +250,11 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - Ctl+Sft+T
+  - '&dup_line_win'
+  - '&del_line_win'
+  - Ctl+Sft+A
+  - Gui+TAB
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -353,8 +353,8 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   CONTROL:
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - OUT TOG
+  - '&sys_reset'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -364,6 +364,9 @@ layers:
   - '&bt_3_apple'
   - '&bt_4_apple'
   - {t: ▽, type: trans}
+  - PREV
+  - PP
+  - NEXT
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -373,12 +376,9 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - MUTE
+  - VOLUME DOWN
+  - VOLUME UP
   - {t: ▽, type: trans}
   - {type: held}
   - '&bootloader'
@@ -407,3 +407,18 @@ combos:
   k: '&mkp MB3'
 - p: [20, 21]
   k: '&mkp MB2'
+- p: [5, 6]
+  k: '&macro_parens'
+  l: [FUNCTION]
+- p: [17, 18]
+  k: '&macro_braces'
+  l: [FUNCTION]
+- p: [29, 30]
+  k: '&macro_brackets'
+  l: [FUNCTION]
+- p: [7, 8]
+  k: '&macro_dquotes'
+  l: [FUNCTION]
+- p: [8, 9]
+  k: '&macro_codeblock'
+  l: [FUNCTION]
