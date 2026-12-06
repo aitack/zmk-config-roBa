@@ -15,16 +15,11 @@
             ;
 };
 
-&zip_temp_layer {
-    require-prior-idle-ms = <1000>;
-};
-
 / {
     trackball_listener {
         status = "okay";
         compatible = "zmk,input-listener";
         device = <&trackball>;
-        input-processors = <&zip_temp_layer 4 500>;
     };
 };
 
