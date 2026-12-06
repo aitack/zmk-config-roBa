@@ -184,7 +184,7 @@ layers:
   - {t: ▽, type: trans}
   - Gui+[
   - Ctl+LEFT ARROW
-  - Alt+UP ARROW
+  - '&move_line_up_apple'
   - Ctl+RIGHT ARROW
   - Gui+]
   - HOME
@@ -196,7 +196,7 @@ layers:
   - {t: ▽, type: trans}
   - Gui+E
   - Gui+Sft+V
-  - Alt+DOWN ARROW
+  - '&move_line_down_apple'
   - Gui+Sft+C
   - Gui+Sft+P
   - LEFT SHIFT
@@ -209,7 +209,7 @@ layers:
   - Gui+Sft+T
   - '&dup_line_apple'
   - '&del_line_apple'
-  - Gui+Sft+A
+  - Alt+Sft+N
   - Ctl+UP ARROW
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -228,7 +228,7 @@ layers:
   - {t: ▽, type: trans}
   - Alt+LEFT ARROW
   - Gui+Ctl+LEFT ARROW
-  - Alt+UP ARROW
+  - '&move_line_up_win'
   - Gui+Ctl+RIGHT ARROW
   - Alt+RIGHT ARROW
   - HOME
@@ -240,9 +240,9 @@ layers:
   - {t: ▽, type: trans}
   - Ctl+E
   - Ctl+Sft+V
-  - Alt+DOWN ARROW
+  - '&move_line_down_win'
   - Ctl+Sft+C
-  - Ctl+Sft+P
+  - Alt+Sft+RIGHT ARROW
   - LEFT SHIFT
   - Sft+HOME
   - {t: ▽, type: trans}
@@ -253,7 +253,7 @@ layers:
   - Ctl+Sft+T
   - '&dup_line_win'
   - '&del_line_win'
-  - Ctl+Sft+A
+  - Alt+Sft+N
   - Gui+TAB
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}

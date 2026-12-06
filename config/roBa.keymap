@@ -210,6 +210,42 @@
             bindings = <&kp HOME &kp LS(END) &kp BACKSPACE &kp BACKSPACE>;
             label = "DEL_LINE_WIN";
         };
+
+        move_line_up_apple: move_line_up_apple {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <20>;
+            tap-ms = <15>;
+            bindings = <&kp LG(LEFT_ARROW) &kp LG(LS(RIGHT_ARROW)) &kp LG(X) &kp BACKSPACE &kp LG(LEFT_ARROW) &kp LG(V) &kp ENTER &kp UP_ARROW>;
+            label = "MOVE_LINE_UP_APPLE";
+        };
+
+        move_line_down_apple: move_line_down_apple {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <20>;
+            tap-ms = <15>;
+            bindings = <&kp LG(LEFT_ARROW) &kp LG(LS(RIGHT_ARROW)) &kp LG(X) &kp DEL &kp LG(RIGHT_ARROW) &kp ENTER &kp LG(V)>;
+            label = "MOVE_LINE_DOWN_APPLE";
+        };
+
+        move_line_up_win: move_line_up_win {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <20>;
+            tap-ms = <15>;
+            bindings = <&kp HOME &kp LS(END) &kp LC(X) &kp BACKSPACE &kp HOME &kp LC(V) &kp ENTER &kp UP_ARROW>;
+            label = "MOVE_LINE_UP_WIN";
+        };
+
+        move_line_down_win: move_line_down_win {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <20>;
+            tap-ms = <15>;
+            bindings = <&kp HOME &kp LS(END) &kp LC(X) &kp DEL &kp END &kp ENTER &kp LC(V)>;
+            label = "MOVE_LINE_DOWN_WIN";
+        };
     };
 
     behaviors {
@@ -293,10 +329,10 @@
 
         ARROW_APPLE {
             bindings = <
-&kp ESCAPE      &kp LC(LS(TAB))         &kp UP_ARROW    &kp LC(TAB)              &trans                       &kp LG(LEFT_BRACKET)  &kp LC(LEFT_ARROW)  &kp LA(UP_ARROW)    &kp LC(RIGHT_ARROW)  &kp LG(RIGHT_BRACKET)
-&kp HOME        &kp LEFT_ARROW          &kp DOWN_ARROW  &kp RIGHT_ARROW          &kp END  &trans      &trans  &kp LG(E)             &kp LG(LS(V))       &kp LA(DOWN_ARROW)  &kp LG(LS(C))        &kp LG(LS(P))
-&kp LEFT_SHIFT  &kp LG(LS(LEFT_ARROW))  &trans          &kp LG(LS(RIGHT_ARROW))  &trans   &trans      &trans  &kp LG(LS(T))         &dup_line_apple     &del_line_apple     &kp LG(LS(A))        &kp LC(UP_ARROW)
-&trans          &trans                  &trans          &trans                   &trans   &trans      &trans  &trans                                                                             &trans
+&kp ESCAPE      &kp LC(LS(TAB))         &kp UP_ARROW    &kp LC(TAB)              &trans                       &kp LG(LEFT_BRACKET)  &kp LC(LEFT_ARROW)  &move_line_up_apple    &kp LC(RIGHT_ARROW)  &kp LG(RIGHT_BRACKET)
+&kp HOME        &kp LEFT_ARROW          &kp DOWN_ARROW  &kp RIGHT_ARROW          &kp END  &trans      &trans  &kp LG(E)             &kp LG(LS(V))       &move_line_down_apple  &kp LG(LS(C))        &kp LG(LS(P))
+&kp LEFT_SHIFT  &kp LG(LS(LEFT_ARROW))  &trans          &kp LG(LS(RIGHT_ARROW))  &trans   &trans      &trans  &kp LG(LS(T))         &dup_line_apple     &del_line_apple        &kp LA(LS(N))        &kp LC(UP_ARROW)
+&trans          &trans                  &trans          &trans                   &trans   &trans      &trans  &trans                                                                                &trans
             >;
 
             sensor-bindings = <&inc_dec_kp LC(PAGE_UP) LC(PAGE_DOWN)>;
@@ -304,10 +340,10 @@
 
         ARROW_WINDOWS {
             bindings = <
-&kp ESCAPE      &kp LC(LS(TAB))  &kp UP_ARROW    &kp LC(TAB)      &trans                       &kp LA(LEFT_ARROW)  &kp LG(LC(LEFT_ARROW))  &kp LA(UP_ARROW)    &kp LG(LC(RIGHT_ARROW))  &kp LA(RIGHT_ARROW)
-&kp HOME        &kp LEFT_ARROW   &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp END  &trans      &trans  &kp LC(E)           &kp LC(LS(V))           &kp LA(DOWN_ARROW)  &kp LC(LS(C))            &kp LC(LS(P))
-&kp LEFT_SHIFT  &kp LS(HOME)     &trans          &kp LS(END)      &trans   &trans      &trans  &kp LC(LS(T))       &dup_line_win           &del_line_win       &kp LC(LS(A))            &kp LG(TAB)
-&trans          &trans           &trans          &trans           &trans   &trans      &trans  &trans                                                                                   &trans
+&kp ESCAPE      &kp LC(LS(TAB))  &kp UP_ARROW    &kp LC(TAB)      &trans                       &kp LA(LEFT_ARROW)  &kp LG(LC(LEFT_ARROW))  &move_line_up_win    &kp LG(LC(RIGHT_ARROW))  &kp LA(RIGHT_ARROW)
+&kp HOME        &kp LEFT_ARROW   &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp END  &trans      &trans  &kp LC(E)           &kp LC(LS(V))           &move_line_down_win  &kp LC(LS(C))            &kp LA(LS(RIGHT_ARROW))
+&kp LEFT_SHIFT  &kp LS(HOME)     &trans          &kp LS(END)      &trans   &trans      &trans  &kp LC(LS(T))       &dup_line_win           &del_line_win        &kp LA(LS(N))            &kp LG(TAB)
+&trans          &trans           &trans          &trans           &trans   &trans      &trans  &trans                                                                                    &trans
             >;
 
             sensor-bindings = <&inc_dec_kp LC(PAGE_UP) LC(PAGE_DOWN)>;
