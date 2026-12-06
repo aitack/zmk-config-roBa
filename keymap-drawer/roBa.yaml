@@ -195,9 +195,9 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - Gui+E
-  - Gui+Sft+V
-  - '&move_line_down_apple'
   - Gui+Sft+C
+  - '&move_line_down_apple'
+  - Gui+Sft+V
   - Gui+Sft+P
   - LEFT SHIFT
   - Gui+Sft+LEFT ARROW
@@ -239,9 +239,9 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - Ctl+E
-  - Ctl+Sft+V
-  - '&move_line_down_win'
   - Ctl+Sft+C
+  - '&move_line_down_win'
+  - Ctl+Sft+V
   - Alt+Sft+RIGHT ARROW
   - LEFT SHIFT
   - Sft+HOME
