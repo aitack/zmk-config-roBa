@@ -306,7 +306,7 @@
         APPLE {
             bindings = <
 &kp Q             &kp W         &kp E         &kp R                      &kp T                                                                      &kp Y                 &kp U  &lt L_SCROLL I  &kp O    &kp P
-&kp A             &kp S         &kp D         &kp F                      &kp G            &kp LG(LS(NUMBER_4))                       &kp MINUS      &kp H                 &kp J  &kp K           &kp L    &kp SQT
+&kp A             &kp S         &kp D         &kp F                      &kp G            &kp LG(LC(LS(NUMBER_4)))                   &kp MINUS      &kp H                 &kp J  &kp K           &kp L    &kp SQT
 &kp Z             &kp X         &kp C         &kp V                      &kp B            &lt_to_apple L_CONTROL BACKSLASH           &kp EQUAL      &kp N                 &kp M  &kp COMMA       &kp DOT  &kp SLASH
 &kp LEFT_CONTROL  &kp LEFT_ALT  &kp LEFT_GUI  &mt LEFT_SHIFT LANGUAGE_2  &lt L_NUM SPACE  &lt_to_apple L_ARROW_APPLE LANGUAGE_1      &kp BACKSPACE  &lt L_FUNCTION ENTER                                  &kp DEL
             >;
