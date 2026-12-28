@@ -16,7 +16,7 @@ layers:
   - D
   - F
   - G
-  - Gui+Sft+4
+  - Gui+Ctl+Sft+4
   - '-'
   - H
   - J
