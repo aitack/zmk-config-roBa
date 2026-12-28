@@ -9,13 +9,15 @@
 
 #define L_APPLE 0
 #define L_WINDOWS 1
-#define L_FUNCTION 2
-#define L_NUM 3
-#define L_ARROW_APPLE 4
-#define L_ARROW_WINDOWS 5
-#define L_MOUSE 6
-#define L_SCROLL 7
-#define L_CONTROL 8
+#define L_ANDROID 2
+#define L_FUNCTION 3
+#define L_NUM 4
+#define L_ARROW_APPLE 5
+#define L_ARROW_WINDOWS 6
+#define L_ARROW_ANDROID 7
+#define L_MOUSE 8
+#define L_SCROLL 9
+#define L_CONTROL 10
 
 &mt {
     flavor = "balanced";
@@ -113,6 +115,13 @@
             label = "TO_WINDOWS";
         };
 
+        to_android: to_android {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            bindings = <&to L_ANDROID &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
+            label = "TO_ANDROID";
+        };
+
         bt_0_apple: bt_0_apple {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -127,11 +136,11 @@
             label = "BT_1_WINDOWS";
         };
 
-        bt_2_apple: bt_2_apple {
+        bt_2_android: bt_2_android {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 2 &to L_APPLE>;
-            label = "BT_2_APPLE";
+            bindings = <&bt BT_SEL 2 &to L_ANDROID>;
+            label = "BT_2_ANDROID";
         };
 
         bt_3_apple: bt_3_apple {
@@ -267,6 +276,15 @@
             tapping-term-ms = <200>;
         };
 
+        lt_to_android: lt_to_android {
+            compatible = "zmk,behavior-hold-tap";
+            label = "LAYER_TAP_TO_ANDROID";
+            bindings = <&mo>, <&to_android>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+        };
+
         encoder_msc_down_up: encoder_msc_down_up {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
@@ -302,6 +320,17 @@
 &trans        &trans        &trans            &trans  &trans  &kp LG(LS(S))                                  &trans  &trans  &trans  &trans  &trans  &trans
 &trans        &trans        &trans            &trans  &trans  &lt_to_windows L_CONTROL BACKSLASH             &trans  &trans  &trans  &trans  &trans  &trans
 &kp LEFT_GUI  &kp LEFT_ALT  &kp LEFT_CONTROL  &trans  &trans  &lt_to_windows L_ARROW_WINDOWS LANGUAGE_1      &trans  &trans                          &trans
+            >;
+
+            sensor-bindings = <&encoder_msc_down_up>;
+        };
+
+        ANDROID {
+            bindings = <
+&trans        &trans        &trans            &trans  &trans                                                         &trans  &trans  &trans  &trans  &trans
+&trans        &trans        &trans            &trans  &trans  &kp LG(LS(S))                                  &trans  &trans  &trans  &trans  &trans  &trans
+&trans        &trans        &trans            &trans  &trans  &lt_to_android L_CONTROL BACKSLASH             &trans  &trans  &trans  &trans  &trans  &trans
+&kp LEFT_GUI  &kp LEFT_ALT  &kp LEFT_CONTROL  &trans  &trans  &lt_to_android L_ARROW_ANDROID LANGUAGE_1      &trans  &trans                          &trans
             >;
 
             sensor-bindings = <&encoder_msc_down_up>;
@@ -349,6 +378,17 @@
             sensor-bindings = <&inc_dec_kp LC(PAGE_UP) LC(PAGE_DOWN)>;
         };
 
+        ARROW_ANDROID {
+            bindings = <
+&kp ESCAPE      &kp LC(LS(TAB))  &kp UP_ARROW    &kp LC(TAB)      &trans                       &kp C_AC_BACK  &kp LG(LC(LEFT_ARROW))  &move_line_up_win    &kp LG(LC(RIGHT_ARROW))  &kp LA(RIGHT_ARROW)
+&kp HOME        &kp LEFT_ARROW   &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp END  &trans      &trans  &kp C_AC_HOME  &kp LG(T)               &move_line_down_win  &kp LC(LS(V))            &kp LG(N)
+&kp LEFT_SHIFT  &kp LS(HOME)     &trans          &kp LS(END)      &trans   &trans      &trans  &kp LC(LS(T))  &dup_line_win           &del_line_win        &kp F14                  &kp LA(TAB)
+&trans          &trans           &trans          &trans           &trans   &trans      &trans  &trans                                                                               &trans
+            >;
+
+            sensor-bindings = <&inc_dec_kp LC(PAGE_UP) LC(PAGE_DOWN)>;
+        };
+
         MOUSE {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
@@ -371,10 +411,10 @@
 
         CONTROL {
             bindings = <
-&out OUT_TOG  &sys_reset  &trans            &trans           &trans                           &bt_0_apple  &bt_1_windows  &bt_2_apple  &bt_3_apple  &bt_4_apple
-&trans        &kp C_PREV  &kp C_PP          &kp C_NEXT       &trans  &trans      &trans       &trans       &trans         &trans       &trans       &trans
-&trans        &kp C_MUTE  &kp C_VOLUME_DOWN &kp C_VOLUME_UP  &trans  &trans      &bootloader  &trans       &trans         &trans       &trans       &bt BT_CLR
-&trans        &trans      &trans            &trans           &trans  &trans      &trans       &trans                                                &bt BT_CLR_ALL
+&out OUT_TOG  &sys_reset  &trans            &trans           &trans                           &bt_0_apple  &bt_1_windows  &bt_2_android  &bt_3_apple  &bt_4_apple
+&trans        &kp C_PREV  &kp C_PP          &kp C_NEXT       &trans  &trans      &trans       &trans       &trans         &trans         &trans       &trans
+&trans        &kp C_MUTE  &kp C_VOLUME_DOWN &kp C_VOLUME_UP  &trans  &trans      &bootloader  &trans       &trans         &trans         &trans       &bt BT_CLR
+&trans        &trans      &trans            &trans           &trans  &trans      &trans       &trans                                                  &bt BT_CLR_ALL
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
